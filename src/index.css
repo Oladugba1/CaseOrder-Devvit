@@ -1,0 +1,90 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 暖纸底色 + 深墨文字 + 单一柿子橙强调色 */
+    --background: 38 38% 96%;
+    --foreground: 30 12% 12%;
+    --card: 40 50% 99%;
+    --card-foreground: 30 12% 12%;
+    --muted: 36 24% 91%;
+    --muted-foreground: 32 9% 38%;
+    --accent: 14 72% 48%;
+    --accent-foreground: 40 60% 98%;
+    --accent-soft: 20 80% 94%;
+    --border: 34 20% 84%;
+    --success: 158 46% 30%;
+    --success-soft: 156 38% 92%;
+    --danger: 4 62% 44%;
+    --danger-soft: 6 62% 95%;
+    --ring: 14 72% 48%;
+  }
+
+  .dark {
+    --background: 30 10% 8%;
+    --foreground: 38 30% 92%;
+    --card: 30 9% 12%;
+    --card-foreground: 38 30% 92%;
+    --muted: 30 8% 18%;
+    --muted-foreground: 36 12% 64%;
+    --accent: 16 84% 60%;
+    --accent-foreground: 30 20% 8%;
+    --accent-soft: 16 40% 18%;
+    --border: 30 8% 23%;
+    --success: 158 42% 50%;
+    --success-soft: 158 28% 15%;
+    --danger: 4 68% 60%;
+    --danger-soft: 4 38% 17%;
+    --ring: 16 84% 60%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    overscroll-behavior-y: contain;
+  }
+
+  /* 焦点可见性：键盘用户必须能看清当前焦点 */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* 尊重系统的减少动效偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* 纸张纹理：极轻的噪点，让底色不像纯色面板 */
+  .paper-grain {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.045) 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
