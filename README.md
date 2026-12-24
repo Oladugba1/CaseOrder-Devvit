@@ -1,24 +1,21 @@
-# Welcome to Your Miaoda Project
+# CaseOrder
 
-## Introduction
+**Game Case Order — Mystery clues in order to examine what happened.**
 
-Project Introduction
+CaseOrder is a mystery-solving game built with Reddit Devvit.
 
-## Directory Structure
+## Project Structure
 
-```txt
-├── README.md # Documentation
-├── index.html # Entry file
-├── package.json # Package configuration
-├── postcss.config.js # PostCSS configuration
-├── public # Static assets directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── index.css # Global styles
-│   ├── main.tsx # Project entry file
-├── tsconfig.app.json  # TS frontend configuration
-├── tsconfig.json # TS configuration
-├── tsconfig.node.json # TS Node configuration
-└── vite.config.ts # Vite configuration
-```
+- `src/` — Application source code
+- `public/` — Static assets
+- `package.json` — Project dependencies and scripts
+- `devvit.json` — Reddit Devvit configuration
+- `index.html` — Application entry page
+- `vite.config.ts` — Vite configuration
+
+## Development
+
+Install dependencies:
+
+```bash
+pnpm install
