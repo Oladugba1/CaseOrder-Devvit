@@ -122,5 +122,30 @@ createServer(async (req, res) => {
     return;
   }
 
+  if (path === '/internal/menu/launch' && req.method === 'POST') {
+    await readJson(req);
+    try {
+      if (!context.subredditName) {
+        sendJson(res, 200, {
+          showToast: { text: 'Could not identify this community.', appearance: 'error' }
+        });
+        return;
+      }
+
+      const post = await reddit.submitCustomPost({
+        subredditName: context.subredditName,
+        title: 'CaseOrder - Mystery Challenge',
+        entry: 'default',
+      });
+
+      sendJson(res, 200, { navigateTo: post });
+    } catch {
+      sendJson(res, 200, {
+        showToast: { text: 'Could not launch CaseOrder. Please try again.', appearance: 'error' }
+      });
+    }
+    return;
+  }
+
   sendJson(res, 404, { ok: false });
 });

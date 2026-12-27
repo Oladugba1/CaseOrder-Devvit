@@ -27,5 +27,16 @@
   },
   "dev": {
     "subreddit": "threadline_dev"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Play CaseOrder",
+        "description": "Start a new mystery game in this community.",
+        "location": "subreddit",
+        "forUserType": "user",
+        "endpoint": "/internal/menu/launch"
+      }
+    ]
   }
 }
