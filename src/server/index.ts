@@ -1,6 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { context, createServer, reddit, redis } from '@devvit/web/server';
-
+import { context, createServer, getServerPort, reddit, redis } from '@devvit/web/server';
 /**
  * Threadline 的 Devvit 服务端。
  * 只做三件事：下发统一日期、按用户存取存档、把成绩发成帖子评论。
@@ -148,4 +147,4 @@ createServer(async (req, res) => {
   }
 
   sendJson(res, 404, { ok: false });
-});
+}).listen(getServerPort());
