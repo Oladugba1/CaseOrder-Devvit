@@ -14,8 +14,12 @@ const MAX_BODY = 512_000;
 type Json = Record<string, unknown>;
 
 function sendJson(res: ServerResponse, status: number, body: Json): void {
-  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify(body));
+  const payload = JSON.stringify(body);
+  res.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': Buffer.byteLength(payload),
+  });
+  res.end(payload);
 }
 
 function readJson(req: IncomingMessage): Promise<unknown> {
